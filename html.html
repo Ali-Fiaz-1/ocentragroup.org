@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonial Slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            padding: 40px 0;
+        }
+
+        .slider-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            padding: 0 50px;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .testimonial-card {
+            flex: 0 0 calc(33.333% - 20px);
+            margin: 0 10px;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .testimonial-content {
+            margin-bottom: 20px;
+            color: #555;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .author-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: none;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #4e54c8;
+            color: white;
+        }
+
+        .prev-btn {
+            left: 0;
+        }
+
+        .next-btn {
+            right: 0;
+        }
+
+        @media (max-width: 900px) {
+            .testimonial-card {
+                flex: 0 0 calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .testimonial-card {
+                flex: 0 0 100%;
+            }
+            .slider-container {
+                padding: 0 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <div class="slider">
+            <!-- Testimonial cards will be inserted here by JavaScript -->
+        </div>
+        <button class="nav-btn prev-btn">&lt;</button>
+        <button class="nav-btn next-btn">&gt;</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.querySelector('.slider');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            
+            // Testimonial data
+            const testimonials = [
+                {
+                    content: "This product changed my life! I've never been more productive. The quality is outstanding and the customer service is exceptional.",
+                    name: "Sarah Johnson",
+                    role: "Marketing Director",
+                    img: "https://randomuser.me/api/portraits/women/44.jpg"
+                },
+                {
+                    content: "Absolutely worth every penny. The results exceeded my expectations. I would recommend this to anyone looking for a solution like this.",
+                    name: "Michael Chen",
+                    role: "Software Engineer",
+                    img: "https://randomuser.me/api/portraits/men/32.jpg"
+                },
+                {
+                    content: "I was skeptical at first, but after using it for a week I'm completely sold. It's intuitive, powerful, and reliable.",
+                    name: "Emily Rodriguez",
+                    role: "Graphic Designer",
+                    img: "https://randomuser.me/api/portraits/women/63.jpg"
+                },
+                {
+                    content: "The best investment I've made for my business this year. It's saved me countless hours and helped me grow my revenue.",
+                    name: "David Wilson",
+                    role: "Small Business Owner",
+                    img: "https://randomuser.me/api/portraits/men/75.jpg"
+                },
+                {
+                    content: "Incredible value for the price. The features are comprehensive and the interface is user-friendly. 10/10 would buy again.",
+                    name: "Jessica Kim",
+                    role: "Content Creator",
+                    img: "https://randomuser.me/api/portraits/women/28.jpg"
+                },
+                {
+                    content: "After trying several alternatives, this is by far the best option on the market. The team behind it really understands user needs.",
+                    name: "Robert Taylor",
+                    role: "Financial Analyst",
+                    img: "https://randomuser.me/api/portraits/men/81.jpg"
+                },
+                {
+                    content: "The customer support alone is worth it. They went above and beyond to help me get set up and answered all my questions.",
+                    name: "Olivia Martinez",
+                    role: "HR Manager",
+                    img: "https://randomuser.me/api/portraits/women/50.jpg"
+                }
+            ];
+
+            // Duplicate testimonials for infinite loop
+            const duplicatedTestimonials = [...testimonials, ...testimonials];
+
+            // Generate testimonial cards
+            function generateTestimonialCards() {
+                return duplicatedTestimonials.map(testimonial => `
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">"${testimonial.content}"</div>
+                        <div class="testimonial-author">
+                            <img src="${testimonial.img}" alt="${testimonial.name}" class="author-img">
+                            <div class="author-info">
+                                <h4>${testimonial.name}</h4>
+                                <p>${testimonial.role}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            slider.innerHTML = generateTestimonialCards();
+
+            const cards = document.querySelectorAll('.testimonial-card');
+            const cardWidth = cards[0].offsetWidth + 20; // width + margin
+            let currentPosition = 0;
+            let autoScrollInterval;
+            const visibleCards = 3;
+            const totalCards = testimonials.length;
+
+            // Set initial position
+            slider.style.transform = `translateX(${currentPosition}px)`;
+
+            // Auto-scroll function
+            function startAutoScroll() {
+                autoScrollInterval = setInterval(() => {
+                    moveToNext();
+                }, 3000);
+            }
+
+            function moveToNext() {
+                currentPosition -= cardWidth;
+                
+                // Check if we've reached the end of original testimonials
+                if (Math.abs(currentPosition) >= (totalCards - visibleCards) * cardWidth) {
+                    // Wait for transition to end, then reset without animation
+                    setTimeout(() => {
+                        slider.style.transition = 'none';
+                        currentPosition = 0;
+                        slider.style.transform = `translateX(${currentPosition}px)`;
+                        // Force reflow
+                        void slider.offsetWidth;
+                        slider.style.transition = 'transform 0.5s ease-in-out';
+                    }, 500);
+                }
+                
+                slider.style.transform = `translateX(${currentPosition}px)`;
+            }
+
+            function moveToPrev() {
+                if (currentPosition >= 0) {
+                    // If at start, jump to near the end (original testimonials)
+                    currentPosition = -((totalCards - visibleCards) * cardWidth);
+                    slider.style.transition = 'none';
+                    slider.style.transform = `translateX(${currentPosition}px)`;
+                    // Force reflow
+                    void slider.offsetWidth;
+                    slider.style.transition = 'transform 0.5s ease-in-out';
+                    currentPosition += cardWidth;
+                    slider.style.transform = `translateX(${currentPosition}px)`;
+                } else {
+                    currentPosition += cardWidth;
+                    slider.style.transform = `translateX(${currentPosition}px)`;
+                }
+            }
+
+            // Event listeners for buttons
+            nextBtn.addEventListener('click', () => {
+                clearInterval(autoScrollInterval);
+                moveToNext();
+                startAutoScroll();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                clearInterval(autoScrollInterval);
+                moveToPrev();
+                startAutoScroll();
+            });
+
+            // Pause auto-scroll on hover
+            slider.addEventListener('mouseenter', () => {
+                clearInterval(autoScrollInterval);
+            });
+
+            slider.addEventListener('mouseleave', startAutoScroll);
+
+            // Start auto-scroll
+            startAutoScroll();
+
+            // Responsive adjustments
+            function handleResize() {
+                const newCardWidth = document.querySelector('.testimonial-card').offsetWidth + 20;
+                if (newCardWidth !== cardWidth) {
+                    cardWidth = newCardWidth;
+                    slider.style.transform = `translateX(${currentPosition}px)`;
+                }
+            }
+
+            window.addEventListener('resize', handleResize);
+        });
+    </script>
+</body>
+</html>
